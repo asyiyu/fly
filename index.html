@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YiYu猫猫遇到小鱼干</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 全屏背景 -->
+    <div class="background-container">
+        <div class="background-overlay"></div>
+    </div>
+
+    <!-- 个人名片容器 -->
+    <div class="card-container">
+        <div class="personal-card">
+            <header class="profile">
+                <div class="avatar">
+                    <div class="avatar-placeholder"></div>
+                </div>
+                <h1 class="name">YiYu</h1>
+                <p class="bio">爱动漫，也爱音乐，<br>爱上网，也爱逛街</p>
+            </header>
+
+            <main class="content">
+                <section class="recent-posts">
+                    <h2>近期分享</h2>
+                    <div class="posts-container" id="postsContainer">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </section>
+
+                <section class="social-links">
+                    <h2>投喂方式</h2>
+                    <div class="links-grid">
+                        <a href="#" class="social-link" data-platform="weibo">
+                            <i class="fab fa-weibo"></i>
+                            <span>微博</span>
+                        </a>
+                        <a href="#" class="social-link" data-platform="wechat">
+                            <i class="fab fa-weixin"></i>
+                            <span>微信</span>
+                        </a>
+                        <a href="#" class="social-link" data-platform="qq">
+                            <i class="fab fa-qq"></i>
+                            <span>QQ</span>
+                        </a>
+                        <a href="#" class="social-link" data-platform="douyin">
+                            <i class="fab fa-tiktok"></i>
+                            <span>抖音</span>
+                        </a>
+                        <a href="#" class="social-link" data-platform="bilibili">
+                            <i class="fas fa-play"></i>
+                            <span>哔哩哔哩</span>
+                        </a>
+                        <a href="#" class="social-link" data-platform="email">
+                            <i class="fas fa-envelope"></i>
+                            <span>邮箱</span>
+                        </a>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <button id="adminBtn" class="admin-btn" style="display: none;">
+                        <i class="fas fa-cog"></i> 管理文章
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 文章管理模态框 -->
+    <div id="adminModal" class="admin-modal" style="display: none;">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2>文章管理</h2>
+                <button id="closeAdmin" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="admin-body">
+                <div class="admin-toolbar">
+                    <div class="toolbar-section">
+                        <h3>工具栏</h3>
+                        <div class="toolbar-buttons">
+                            <button id="refreshBtn" class="toolbar-btn" title="刷新文章列表">
+                                <i class="fas fa-sync-alt"></i> 刷新
+                            </button>
+                            <button id="exportBtn" class="toolbar-btn" title="导出文章数据">
+                                <i class="fas fa-download"></i> 导出
+                            </button>
+                            <button id="importBtn" class="toolbar-btn" title="导入文章数据">
+                                <i class="fas fa-upload"></i> 导入
+                            </button>
+                            <input type="file" id="importFile" accept=".json" style="display: none;">
+                            <button id="batchDeleteBtn" class="toolbar-btn danger" title="删除所有文章">
+                                <i class="fas fa-trash-alt"></i> 清空
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="toolbar-section">
+                        <h3>搜索文章</h3>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="输入关键词搜索文章...">
+                            <button id="searchBtn" class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button id="clearSearchBtn" class="clear-search-btn" title="清除搜索">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <h3>添加新文章</h3>
+                    <div class="form-group">
+                        <label>文章标题:</label>
+                        <input type="text" id="postTitle" placeholder="输入文章标题" maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label>文章内容:</label>
+                        <textarea id="postContent" placeholder="输入文章内容" rows="6" maxlength="5000"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>链接地址 (可选):</label>
+                        <input type="text" id="postUrl" placeholder="例如: #my-article">
+                    </div>
+                    <div class="form-actions">
+                        <button id="addPost" class="add-btn">
+                            <i class="fas fa-plus"></i> 添加文章
+                        </button>
+                        <button id="cancelEditBtn" class="cancel-btn" style="display: none;">
+                            <i class="fas fa-times"></i> 取消编辑
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <h3>现有文章 <span id="postCount" class="post-count">(0)</span></h3>
+                    <div id="postsList" class="posts-list">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 装饰性文字 -->
+    <div class="decorative-text">
+        星灭成风，清风而立却无归
+    </div>
+
+    <!-- 右下角外链入口 -->
+    <div class="external-link-container">
+        <a href="https://aidn.jp/mikutap/" target="_blank" class="external-link-btn" title="Mikutap - 音乐互动体验">
+            <i class="fas fa-music"></i>
+            <span class="link-text">Mikutap</span>
+        </a>
+        <div class="link-decoration"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
