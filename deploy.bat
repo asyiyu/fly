@@ -11,8 +11,8 @@ REM 提交更改
 git commit -m "自动部署: %date% %time%"
 
 REM 推送到GitHub
-git push origin gh-pages
+git push origin master
 
 echo 部署完成！
-echo 您的网站将在几分钟后生效: https://asyiyu.github.io/yiyu-website/
+echo 您的网站将在几分钟后生效: https://asyiyu.github.io/fly/
 pause

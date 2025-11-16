@@ -1,4 +1,4 @@
-# YiYu猫猫遇到小鱼干 🐱🐟
+# Fly 🐱🐟
 
 一个可爱的个人网站，采用现代化设计，具有丰富的交互效果。
 
@@ -21,8 +21,8 @@
 
 1. 克隆仓库：
 ```bash
-git clone https://github.com/asyiyu/yiyu-website.git
-cd yiyu-website
+git clone https://github.com/asyiyu/fly.git
+cd fly
 ```
 
 2. 启动本地服务器：
@@ -34,12 +34,12 @@ python -m http.server 8000
 
 ### 自动部署
 
-每次推送代码到`main`分支时，GitHub Actions会自动部署网站到GitHub Pages。
+每次推送代码到`master`分支时，GitHub Actions会自动部署网站到GitHub Pages。
 
 ## 📱 访问地址
 
-- **GitHub Pages**: https://asyiyu.github.io/yiyu-website/
-- **仓库地址**: https://github.com/asyiyu/yiyu-website
+- **GitHub Pages**: https://asyiyu.github.io/fly/
+- **仓库地址**: https://github.com/asyiyu/fly
 
 ## 🛠️ 技术栈
 
